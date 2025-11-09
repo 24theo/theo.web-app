@@ -1,0 +1,152 @@
+/* Warna Neon Utama (Rainbow Palette) */
+:root {
+    --neon-red: #ff3333;
+    --neon-orange: #ff9933;
+    --neon-yellow: #ffff33;
+    --neon-green: #33ff33;
+    --neon-blue: #3399ff;
+    --neon-purple: #9933ff;
+    --bg-dark: #121212;
+    --text-light: #f0f0f0;
+}
+
+body {
+    font-family: 'Arial Black', Gadget, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background-image: radial-gradient(circle, rgba(20, 20, 20, 0.8) 0%, rgba(0, 0, 0, 1) 100%);
+}
+
+.container {
+    text-align: center;
+    max-width: 90%;
+}
+
+/* Neon Glow Effect Mixin */
+@keyframes neonGlow {
+    0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue); }
+    50% { text-shadow: 0 0 5px #fff, 0 0 15px var(--neon-green), 0 0 30px var(--neon-green), 0 0 60px var(--neon-green); }
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: var(--text-light);
+    animation: neonGlow 2s ease-in-out infinite alternate;
+}
+
+/* Status Message Styling */
+.status-message {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 10px;
+    border: 3px solid var(--neon-yellow);
+    box-shadow: 0 0 10px var(--neon-yellow);
+    border-radius: 8px;
+}
+
+/* Game Board Grid */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(51, 153, 255, 0.5); /* Blue shadow for the board */
+}
+
+.cell {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 3px solid var(--neon-blue);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+}
+
+.cell:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 8px var(--neon-purple);
+}
+
+/* Player X & O Styling - The Rainbow Neon Effect */
+.cell.x {
+    color: var(--neon-red);
+    text-shadow: 0 0 7px var(--neon-red), 0 0 15px var(--neon-red);
+}
+
+.cell.o {
+    color: var(--neon-green);
+    text-shadow: 0 0 7px var(--neon-green), 0 0 15px var(--neon-green);
+}
+
+/* Winning Cell Highlight (Extra Glow) */
+.cell.winner {
+    background-color: rgba(255, 255, 255, 0.1);
+    animation: pulseGlow 0.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 15px var(--neon-yellow), inset 0 0 10px var(--neon-yellow); }
+    to { box-shadow: 0 0 25px var(--neon-orange), inset 0 0 15px var(--neon-orange); }
+}
+
+/* Reset Button */
+.reset-button {
+    background-color: var(--neon-purple);
+    color: var(--bg-dark);
+    border: none;
+    padding: 12px 25px;
+    margin-top: 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+    transition: all 0.3s;
+}
+
+.reset-button:hover {
+    background-color: #fff;
+    color: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue);
+    transform: scale(1.05);
+}
+
+.footer-note {
+    margin-top: 20px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Media Query for Responsiveness */
+@media (max-width: 400px) {
+    .game-board {
+        width: 90vw; /* Lebar papan menyesuaikan lebar layar */
+        height: 90vw;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .cell {
+        font-size: 2.5em;
+    }
+}
